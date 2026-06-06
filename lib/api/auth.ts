@@ -33,6 +33,14 @@ export async function requestPasswordReset(email: string): Promise<void> {
   return apiPost('/auth/reset-password/request', { email })
 }
 
+export async function resendVerification(email: string): Promise<void> {
+  if (USE_MOCKS) {
+    await delay()
+    return
+  }
+  return apiPost('/auth/verify/resend', { email })
+}
+
 export async function logout(): Promise<void> {
   if (USE_MOCKS) {
     await delay(300)
