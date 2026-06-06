@@ -35,8 +35,8 @@ export function MarketingFooter() {
               ShipOrbit
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              Transparent shipping for Indian D2C sellers. Compare courier rates, book
-              shipments, and track deliveries — no hidden fees.
+              Transparent shipping for Indian D2C sellers. Compare courier rates, book shipments,
+              and track deliveries — no hidden fees.
             </p>
           </div>
 

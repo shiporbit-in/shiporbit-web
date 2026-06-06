@@ -166,10 +166,7 @@ export default function HowItWorksPage() {
           </h2>
           <dl className="mt-10 space-y-4">
             {faqs.map(({ q, a }) => (
-              <details
-                key={q}
-                className="group rounded-xl border bg-card open:shadow-sm"
-              >
+              <details key={q} className="group rounded-xl border bg-card open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium">
                   {q}
                   <span className="shrink-0 text-muted-foreground transition-transform group-open:rotate-45">

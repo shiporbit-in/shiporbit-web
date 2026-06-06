@@ -68,10 +68,7 @@ export function MarketingNav() {
 
       {/* Mobile menu */}
       {open && (
-        <nav
-          className="border-t px-4 py-4 md:hidden"
-          aria-label="Mobile navigation"
-        >
+        <nav className="border-t px-4 py-4 md:hidden" aria-label="Mobile navigation">
           <ul className="flex flex-col gap-1">
             {navLinks.map(({ href, label }) => (
               <li key={href}>

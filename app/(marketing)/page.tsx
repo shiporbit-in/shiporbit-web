@@ -52,7 +52,8 @@ const steps = [
   {
     step: '01',
     title: 'Enter shipment details',
-    description: 'Origin, destination, weight, and declared value — all we need to fetch live rates.',
+    description:
+      'Origin, destination, weight, and declared value — all we need to fetch live rates.',
   },
   {
     step: '02',
@@ -92,8 +93,8 @@ export default function Home() {
               Save more.
             </h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">
-              Compare courier rates across DTDC, Delhivery, Blue Dart & more — with
-              transparent pricing and zero hidden fees.
+              Compare courier rates across DTDC, Delhivery, Blue Dart & more — with transparent
+              pricing and zero hidden fees.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -125,7 +126,8 @@ export default function Home() {
                   key={r.name}
                   className={cn(
                     'flex items-center justify-between rounded-lg border px-4 py-3 text-sm',
-                    r.best && 'border-status-delivered/40 bg-status-delivered/5 ring-1 ring-status-delivered/20',
+                    r.best &&
+                      'border-status-delivered/40 bg-status-delivered/5 ring-1 ring-status-delivered/20',
                   )}
                 >
                   <div>
