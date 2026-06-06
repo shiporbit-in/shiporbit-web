@@ -6,6 +6,8 @@ import { getWallet } from '@/lib/api/wallet'
 import { mockUser } from '@/lib/mock-data'
 import { StatusBadge } from '@/components/shared/status-badge'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Dashboard — ShipOrbit',
 }
