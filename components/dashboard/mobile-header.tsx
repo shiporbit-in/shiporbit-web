@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { logout } from '@/lib/api/auth'
 import { mockUser } from '@/lib/mock-data'
+import { ThemeToggle } from '@/components/shared/theme-toggle'
 
 const navLinks = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -78,6 +79,9 @@ export function MobileHeader() {
           </nav>
 
           <div className="border-t px-3 py-3">
+            <div className="mb-3">
+              <ThemeToggle />
+            </div>
             <div className="mb-2 flex items-center gap-3 px-3">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">
                 {mockUser.name[0]}
