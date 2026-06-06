@@ -128,8 +128,8 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   /* fonts (variables set by next/font in layout.tsx) */
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-jakarta), sans-serif;
+  --font-sans: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 @layer base {
