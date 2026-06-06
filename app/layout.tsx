@@ -1,23 +1,11 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, Sora } from 'next/font/google'
+import { JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/lib/providers'
 
-/*
-  Fonts via next/font — self-hosted at build time, no layout shift.
-  - Plus Jakarta Sans -> body text  (exposes --font-jakarta)
-  - Sora              -> headings   (exposes --font-sora)
-  These variable names are referenced in globals.css @theme block.
-*/
-const jakarta = Plus_Jakarta_Sans({
+const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-jakarta',
-  display: 'swap',
-})
-
-const sora = Sora({
-  subsets: ['latin'],
-  variable: '--font-sora',
+  variable: '--font-jetbrains',
   display: 'swap',
 })
 
@@ -30,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${jakarta.variable} ${sora.variable} antialiased`}>
+      <body className={`${jetbrains.variable} font-sans antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>
