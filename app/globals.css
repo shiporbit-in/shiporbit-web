@@ -1,26 +1,145 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+  ShipOrbit design tokens — Tailwind v4 (CSS-first, no tailwind.config.ts).
+
+  How this works:
+  - :root and .dark hold the raw color values (in OKLCH, the v4 default).
+  - @theme inline maps those raw values to Tailwind utility names, so
+    writing `bg-primary` or `text-accent` in your JSX just works.
+  - This single file replaces the old tailwind.config.ts theme block.
+
+  Brand palette:
+    Navy  -> primary (dark brand surfaces, primary buttons)
+    Blue  -> accent / ring (links, focus, highlights)
+    Green -> "delivered" status
+    Amber -> "in transit" status
+    Red   -> destructive / "RTO"
+*/
+
+/* Tell Tailwind that .dark on a parent toggles dark mode */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.6rem;
+
+  /* Base surfaces */
+  --background: oklch(1 0 0); /* white */
+  --foreground: oklch(0.21 0.03 256); /* near-navy text */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.03 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.03 256);
+
+  /* Primary = ShipOrbit navy (#1A2A4F) */
+  --primary: oklch(0.31 0.06 264);
+  --primary-foreground: oklch(0.98 0 0);
+
+  /* Secondary = light blue-grey */
+  --secondary: oklch(0.96 0.01 256);
+  --secondary-foreground: oklch(0.31 0.06 264);
+
+  /* Muted = subtle bg + helper text */
+  --muted: oklch(0.96 0.01 256);
+  --muted-foreground: oklch(0.55 0.02 257);
+
+  /* Accent = ShipOrbit blue (#2E6DB4) */
+  --accent: oklch(0.55 0.13 256);
+  --accent-foreground: oklch(0.98 0 0);
+
+  /* Destructive = error red */
+  --destructive: oklch(0.58 0.22 27);
+
+  /* Lines + focus ring */
+  --border: oklch(0.91 0.01 256);
+  --input: oklch(0.91 0.01 256);
+  --ring: oklch(0.55 0.13 256); /* brand blue focus */
+
+  /* Shipment status colors (reused on badges + tracking timeline) */
+  --status-booked: oklch(0.55 0.13 256); /* blue */
+  --status-transit: oklch(0.68 0.16 52); /* amber */
+  --status-delivered: oklch(0.52 0.12 156); /* green */
+  --status-rto: oklch(0.58 0.22 27); /* red */
+  --status-cancelled: oklch(0.62 0.01 257); /* grey */
 }
 
+.dark {
+  --background: oklch(0.18 0.02 264);
+  --foreground: oklch(0.96 0.01 256);
+
+  --card: oklch(0.22 0.02 264);
+  --card-foreground: oklch(0.96 0.01 256);
+  --popover: oklch(0.22 0.02 264);
+  --popover-foreground: oklch(0.96 0.01 256);
+
+  --primary: oklch(0.62 0.13 256);
+  --primary-foreground: oklch(0.18 0.02 264);
+
+  --secondary: oklch(0.3 0.02 264);
+  --secondary-foreground: oklch(0.96 0.01 256);
+
+  --muted: oklch(0.3 0.02 264);
+  --muted-foreground: oklch(0.71 0.02 257);
+
+  --accent: oklch(0.62 0.13 256);
+  --accent-foreground: oklch(0.18 0.02 264);
+
+  --destructive: oklch(0.62 0.2 27);
+
+  --border: oklch(0.32 0.02 264);
+  --input: oklch(0.32 0.02 264);
+  --ring: oklch(0.62 0.13 256);
+}
+
+/* Map raw values -> Tailwind utility names */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* status colors become bg-status-delivered, text-status-rto, etc. */
+  --color-status-booked: var(--status-booked);
+  --color-status-transit: var(--status-transit);
+  --color-status-delivered: var(--status-delivered);
+  --color-status-rto: var(--status-rto);
+  --color-status-cancelled: var(--status-cancelled);
+
+  /* radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* fonts (variables set by next/font in layout.tsx) */
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-jakarta), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: var(--color-ring);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
 }
