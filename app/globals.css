@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 /*
   ShipOrbit design tokens — Tailwind v4 (CSS-first, no tailwind.config.ts).
@@ -25,8 +25,8 @@
   --radius: 0.6rem;
 
   /* Base surfaces */
-  --background: oklch(1 0 0);                 /* white */
-  --foreground: oklch(0.21 0.03 256);         /* near-navy text */
+  --background: oklch(1 0 0); /* white */
+  --foreground: oklch(0.21 0.03 256); /* near-navy text */
 
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.03 256);
@@ -55,14 +55,14 @@
   /* Lines + focus ring */
   --border: oklch(0.91 0.01 256);
   --input: oklch(0.91 0.01 256);
-  --ring: oklch(0.55 0.13 256);               /* brand blue focus */
+  --ring: oklch(0.55 0.13 256); /* brand blue focus */
 
   /* Shipment status colors (reused on badges + tracking timeline) */
-  --status-booked: oklch(0.55 0.13 256);      /* blue */
-  --status-transit: oklch(0.68 0.16 52);      /* amber */
-  --status-delivered: oklch(0.52 0.12 156);   /* green */
-  --status-rto: oklch(0.58 0.22 27);          /* red */
-  --status-cancelled: oklch(0.62 0.01 257);   /* grey */
+  --status-booked: oklch(0.55 0.13 256); /* blue */
+  --status-transit: oklch(0.68 0.16 52); /* amber */
+  --status-delivered: oklch(0.52 0.12 156); /* green */
+  --status-rto: oklch(0.58 0.22 27); /* red */
+  --status-cancelled: oklch(0.62 0.01 257); /* grey */
 }
 
 .dark {
