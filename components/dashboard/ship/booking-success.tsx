@@ -39,7 +39,9 @@ export function BookingSuccess({ shipment, onBookAnother }: Props) {
           {' → '}
           <span className="font-medium text-foreground">{shipment.destination.city}</span>
         </span>
-        <span>{shipment.courier.name} · {shipment.paymentMode.toUpperCase()}</span>
+        <span>
+          {shipment.courier.name} · {shipment.paymentMode.toUpperCase()}
+        </span>
         <span className="font-medium text-foreground">₹{shipment.charge}</span>
       </div>
 
