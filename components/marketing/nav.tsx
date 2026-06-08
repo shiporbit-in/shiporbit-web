@@ -42,13 +42,13 @@ export function MarketingNav() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggleIcon />
           <Link
             href="/rates"
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try rate calculator
           </Link>
+          <ThemeToggleIcon />
         </div>
 
         {/* Mobile controls */}
