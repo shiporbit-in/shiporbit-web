@@ -98,22 +98,22 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/waitlist"
+                href="/rates"
                 className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Join the waitlist <ArrowRight size={15} />
+                Try live rates <ArrowRight size={15} />
               </Link>
               <Link
-                href="/pricing"
-                className="inline-flex items-center rounded-md border px-5 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+                href="/how-it-works"
+                className="inline-flex items-center gap-2 rounded-md border px-5 py-3 text-sm font-semibold transition-colors hover:bg-muted"
               >
-                See pricing
+                How it works
               </Link>
             </div>
           </div>
 
-          {/* Rate comparison mockup */}
-          <div className="rounded-xl border bg-card p-6 shadow-sm">
+          {/* Rate comparison mockup — links to live calculator */}
+          <Link href="/rates" className="group block rounded-xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Rate Comparison
             </p>
@@ -145,7 +145,10 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          </div>
+            <p className="mt-4 text-center text-xs font-medium text-accent group-hover:underline">
+              Try with your own pincodes →
+            </p>
+          </Link>
         </div>
       </section>
 
@@ -231,23 +234,23 @@ export default function Home() {
       <section className="bg-primary">
         <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6">
           <h2 className="font-display text-3xl font-bold text-primary-foreground sm:text-4xl">
-            Ready to cut your shipping costs?
+            See your shipping rates in seconds
           </h2>
           <p className="mt-4 text-primary-foreground/80">
-            Join 2,000+ D2C sellers already on the waitlist.
+            No account needed. Enter your pincode and weight — we do the rest.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              href="/waitlist"
+              href="/rates"
               className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-white/90"
             >
-              Join the waitlist <ArrowRight size={15} />
+              Try rate calculator <ArrowRight size={15} />
             </Link>
             <Link
-              href="/pricing"
+              href="/contact"
               className="inline-flex items-center rounded-md border border-white/30 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-white/10"
             >
-              View pricing
+              Get in touch
             </Link>
           </div>
         </div>

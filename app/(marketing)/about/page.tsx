@@ -109,6 +109,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
+      {/*
       <section className="border-y bg-muted/40">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
           <h2 className="font-display text-2xl font-bold text-primary">The team</h2>
@@ -126,6 +127,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      */}
 
       {/* CTA */}
       <section className="bg-primary">

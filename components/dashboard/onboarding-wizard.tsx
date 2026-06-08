@@ -191,7 +191,7 @@ export function OnboardingWizard() {
             <input
               id="storeName"
               type="text"
-              placeholder="Riya's Closet"
+              placeholder="User's Closet"
               className={fieldClass}
               {...storeForm.register('storeName')}
             />
@@ -268,7 +268,7 @@ export function OnboardingWizard() {
               <input
                 id="pickupContact"
                 type="text"
-                placeholder="Riya Sharma"
+                placeholder="Shweta Sharma"
                 className={fieldClass}
                 {...addressForm.register('pickupContact')}
               />
