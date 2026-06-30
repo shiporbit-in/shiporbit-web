@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { ThemeToggleIcon } from '@/components/shared/theme-toggle'
 
 const navLinks = [
   { href: '/how-it-works', label: 'How it works' },
@@ -42,28 +43,26 @@ export function MarketingNav() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href="/login"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/waitlist"
+            href="/rates"
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Join waitlist
+            Try rate calculator
           </Link>
+          <ThemeToggleIcon />
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="rounded-md p-2 text-muted-foreground hover:text-foreground md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggleIcon />
+          <button
+            className="rounded-md p-2 text-muted-foreground hover:text-foreground"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -86,20 +85,11 @@ export function MarketingNav() {
             ))}
             <li className="mt-2 border-t pt-2">
               <Link
-                href="/login"
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted"
-              >
-                Log in
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/waitlist"
+                href="/rates"
                 onClick={() => setOpen(false)}
                 className="mt-1 block rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"
               >
-                Join waitlist
+                Try rate calculator
               </Link>
             </li>
           </ul>

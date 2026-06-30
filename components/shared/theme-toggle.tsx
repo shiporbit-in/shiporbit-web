@@ -12,6 +12,37 @@ const options: Option[] = [
   { value: 'dark', icon: Moon, label: 'Dark' },
 ]
 
+const cycle: Record<string, string> = { light: 'dark', dark: 'system', system: 'light' }
+const iconMap: Record<string, React.ElementType> = { light: Sun, dark: Moon, system: Monitor }
+const labelMap: Record<string, string> = { light: 'Light', dark: 'Dark', system: 'System' }
+
+export function ThemeToggleIcon() {
+  const { theme, setTheme, resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="h-8 w-8 rounded-md bg-muted" aria-hidden />
+  }
+
+  const current = theme ?? resolvedTheme ?? 'light'
+  const Icon = iconMap[current] ?? Sun
+
+  return (
+    <button
+      onClick={() => setTheme(cycle[current] ?? 'light')}
+      aria-label={`Theme: ${labelMap[current]}. Click to switch.`}
+      title={`Theme: ${labelMap[current]}`}
+      className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+    >
+      <Icon size={16} />
+    </button>
+  )
+}
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)

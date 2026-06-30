@@ -69,7 +69,7 @@ export function SignupForm() {
             id="name"
             type="text"
             autoComplete="name"
-            placeholder="Riya Sharma"
+            placeholder="Shweta"
             className={fieldClass}
             {...register('name')}
           />

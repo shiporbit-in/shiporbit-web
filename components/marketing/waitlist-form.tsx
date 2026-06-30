@@ -83,7 +83,7 @@ export function WaitlistForm() {
             id="name"
             type="text"
             autoComplete="name"
-            placeholder="Riya Sharma"
+            placeholder="Shweta Tripathi"
             className={fieldClass}
             {...register('name')}
           />
@@ -98,7 +98,7 @@ export function WaitlistForm() {
             id="email"
             type="email"
             autoComplete="email"
-            placeholder="riya@yourstore.com"
+            placeholder="shweta@yourstore.com"
             className={fieldClass}
             {...register('email')}
           />
@@ -113,7 +113,7 @@ export function WaitlistForm() {
         <input
           id="storeName"
           type="text"
-          placeholder="Riya's Closet"
+          placeholder="Shweta's Closet"
           className={fieldClass}
           {...register('storeName')}
         />
