@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { logout } from '@/lib/api/auth'
 import { mockUser } from '@/lib/mock-data'
+import { ThemeToggle } from '@/components/shared/theme-toggle'
 
 const navLinks = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -61,6 +62,11 @@ export function SidebarNav() {
           )
         })}
       </nav>
+
+      {/* Theme toggle */}
+      <div className="px-3 pb-3">
+        <ThemeToggle />
+      </div>
 
       {/* User + logout */}
       <div className="border-t px-3 py-4">

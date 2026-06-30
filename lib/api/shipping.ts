@@ -26,6 +26,14 @@ export async function getShipments(): Promise<Shipment[]> {
   return apiGet<Shipment[]>('/shipments')
 }
 
+export async function getShipmentByAwb(awb: string): Promise<Shipment | null> {
+  if (USE_MOCKS) {
+    await delay(400)
+    return mockShipments.find((s) => s.awb.toLowerCase() === awb.toLowerCase()) ?? null
+  }
+  return apiGet<Shipment | null>(`/shipments/awb/${awb}`)
+}
+
 export async function getShipment(id: string): Promise<Shipment> {
   if (USE_MOCKS) {
     await delay(300)

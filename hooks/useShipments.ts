@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { getShipments, getShipment, cancelShipment } from '@/lib/api/shipping'
+import { getShipments, getShipment, getShipmentByAwb, cancelShipment } from '@/lib/api/shipping'
 
 export const shipmentKeys = {
   all: ['shipments'] as const,
@@ -17,6 +17,14 @@ export function useShipment(id: string) {
   return useQuery({
     queryKey: shipmentKeys.detail(id),
     queryFn: () => getShipment(id),
+  })
+}
+
+export function useShipmentByAwb(awb: string) {
+  return useQuery({
+    queryKey: ['shipments', 'awb', awb],
+    queryFn: () => getShipmentByAwb(awb),
+    enabled: awb.length > 0,
   })
 }
 
